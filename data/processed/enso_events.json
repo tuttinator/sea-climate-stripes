@@ -1,0 +1,526 @@
+{
+  "dataset": "NOAA CPC ONI v5 + BoM IOD + curated haze list",
+  "events": [
+    {
+      "year": 1950,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.53
+    },
+    {
+      "year": 1951,
+      "type": "el_nino",
+      "label": "Moderate El Niño",
+      "oni": 1.15
+    },
+    {
+      "year": 1952,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.53
+    },
+    {
+      "year": 1953,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.84
+    },
+    {
+      "year": 1954,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.9
+    },
+    {
+      "year": 1955,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.67
+    },
+    {
+      "year": 1956,
+      "type": "la_nina",
+      "label": "Moderate La Niña",
+      "oni": -1.11
+    },
+    {
+      "year": 1957,
+      "type": "el_nino",
+      "label": "Strong El Niño",
+      "oni": 1.74
+    },
+    {
+      "year": 1958,
+      "type": "el_nino",
+      "label": "Strong El Niño",
+      "oni": 1.81
+    },
+    {
+      "year": 1959,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.62
+    },
+    {
+      "year": 1961,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 1963,
+      "type": "el_nino",
+      "label": "Moderate El Niño",
+      "oni": 1.37
+    },
+    {
+      "year": 1963,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 1964,
+      "type": "el_nino",
+      "label": "Moderate El Niño",
+      "oni": 1.07
+    },
+    {
+      "year": 1965,
+      "type": "el_nino",
+      "label": "Strong El Niño",
+      "oni": 1.98
+    },
+    {
+      "year": 1966,
+      "type": "el_nino",
+      "label": "Moderate El Niño",
+      "oni": 1.37
+    },
+    {
+      "year": 1967,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.53
+    },
+    {
+      "year": 1968,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.98
+    },
+    {
+      "year": 1969,
+      "type": "el_nino",
+      "label": "Moderate El Niño",
+      "oni": 1.13
+    },
+    {
+      "year": 1970,
+      "type": "la_nina",
+      "label": "Moderate La Niña",
+      "oni": -1.15
+    },
+    {
+      "year": 1971,
+      "type": "la_nina",
+      "label": "Moderate La Niña",
+      "oni": -1.38
+    },
+    {
+      "year": 1972,
+      "type": "el_nino",
+      "label": "Very strong El Niño",
+      "oni": 2.12
+    },
+    {
+      "year": 1972,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 1973,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -2.03
+    },
+    {
+      "year": 1974,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.84
+    },
+    {
+      "year": 1975,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.65
+    },
+    {
+      "year": 1976,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.56
+    },
+    {
+      "year": 1977,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.81
+    },
+    {
+      "year": 1978,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.69
+    },
+    {
+      "year": 1979,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.64
+    },
+    {
+      "year": 1980,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.59
+    },
+    {
+      "year": 1981,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.5
+    },
+    {
+      "year": 1982,
+      "type": "el_nino",
+      "label": "Very strong El Niño",
+      "oni": 2.23
+    },
+    {
+      "year": 1982,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 1983,
+      "type": "el_nino",
+      "label": "Very strong El Niño",
+      "oni": 2.18
+    },
+    {
+      "year": 1984,
+      "type": "la_nina",
+      "label": "Moderate La Niña",
+      "oni": -1.14
+    },
+    {
+      "year": 1985,
+      "type": "la_nina",
+      "label": "Moderate La Niña",
+      "oni": -1.04
+    },
+    {
+      "year": 1986,
+      "type": "el_nino",
+      "label": "Moderate El Niño",
+      "oni": 1.22
+    },
+    {
+      "year": 1987,
+      "type": "el_nino",
+      "label": "Strong El Niño",
+      "oni": 1.7
+    },
+    {
+      "year": 1988,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.85
+    },
+    {
+      "year": 1989,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.69
+    },
+    {
+      "year": 1991,
+      "type": "el_nino",
+      "label": "Strong El Niño",
+      "oni": 1.53
+    },
+    {
+      "year": 1992,
+      "type": "el_nino",
+      "label": "Strong El Niño",
+      "oni": 1.71
+    },
+    {
+      "year": 1993,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.7
+    },
+    {
+      "year": 1994,
+      "type": "el_nino",
+      "label": "Moderate El Niño",
+      "oni": 1.09
+    },
+    {
+      "year": 1994,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 1995,
+      "type": "la_nina",
+      "label": "Moderate La Niña",
+      "oni": -1.0
+    },
+    {
+      "year": 1996,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.9
+    },
+    {
+      "year": 1997,
+      "type": "el_nino",
+      "label": "Very strong El Niño",
+      "oni": 2.4
+    },
+    {
+      "year": 1997,
+      "type": "haze",
+      "label": "Major Indonesia haze episode"
+    },
+    {
+      "year": 1997,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 1998,
+      "type": "el_nino",
+      "label": "Very strong El Niño",
+      "oni": 2.24
+    },
+    {
+      "year": 1999,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.65
+    },
+    {
+      "year": 2000,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.66
+    },
+    {
+      "year": 2001,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.68
+    },
+    {
+      "year": 2002,
+      "type": "el_nino",
+      "label": "Moderate El Niño",
+      "oni": 1.31
+    },
+    {
+      "year": 2002,
+      "type": "haze",
+      "label": "Major Indonesia haze episode"
+    },
+    {
+      "year": 2003,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.92
+    },
+    {
+      "year": 2004,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.7
+    },
+    {
+      "year": 2005,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.84
+    },
+    {
+      "year": 2006,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.94
+    },
+    {
+      "year": 2006,
+      "type": "haze",
+      "label": "Major Indonesia haze episode"
+    },
+    {
+      "year": 2006,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 2007,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.6
+    },
+    {
+      "year": 2008,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.64
+    },
+    {
+      "year": 2009,
+      "type": "el_nino",
+      "label": "Strong El Niño",
+      "oni": 1.56
+    },
+    {
+      "year": 2010,
+      "type": "la_nina",
+      "label": "Strong La Niña",
+      "oni": -1.64
+    },
+    {
+      "year": 2011,
+      "type": "la_nina",
+      "label": "Moderate La Niña",
+      "oni": -1.31
+    },
+    {
+      "year": 2012,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 2012,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.72
+    },
+    {
+      "year": 2013,
+      "type": "haze",
+      "label": "Major Indonesia haze episode"
+    },
+    {
+      "year": 2014,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.77
+    },
+    {
+      "year": 2015,
+      "type": "el_nino",
+      "label": "Very strong El Niño",
+      "oni": 2.75
+    },
+    {
+      "year": 2015,
+      "type": "haze",
+      "label": "Major Indonesia haze episode"
+    },
+    {
+      "year": 2015,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 2016,
+      "type": "el_nino",
+      "label": "Very strong El Niño",
+      "oni": 2.63
+    },
+    {
+      "year": 2017,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.86
+    },
+    {
+      "year": 2018,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.97
+    },
+    {
+      "year": 2019,
+      "type": "el_nino",
+      "label": "Weak El Niño",
+      "oni": 0.89
+    },
+    {
+      "year": 2019,
+      "type": "haze",
+      "label": "Major Indonesia haze episode"
+    },
+    {
+      "year": 2019,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 2020,
+      "type": "la_nina",
+      "label": "Moderate La Niña",
+      "oni": -1.2
+    },
+    {
+      "year": 2021,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.91
+    },
+    {
+      "year": 2022,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.97
+    },
+    {
+      "year": 2023,
+      "type": "el_nino",
+      "label": "Very strong El Niño",
+      "oni": 2.06
+    },
+    {
+      "year": 2023,
+      "type": "haze",
+      "label": "Major Indonesia haze episode"
+    },
+    {
+      "year": 2023,
+      "type": "iod_positive",
+      "label": "Positive IOD"
+    },
+    {
+      "year": 2024,
+      "type": "el_nino",
+      "label": "Strong El Niño",
+      "oni": 1.92
+    },
+    {
+      "year": 2025,
+      "type": "la_nina",
+      "label": "Weak La Niña",
+      "oni": -0.55
+    },
+    {
+      "year": 2026,
+      "type": "forecast_el_nino",
+      "label": "El Niño forecast (NOAA CPC May 2026 outlook: 82% MJJ, 96% DJF)"
+    }
+  ]
+}
