@@ -60,17 +60,6 @@ external work (🟡), and shipped against an alternate source (🔁).
 | 08 | `08_enso_events.py` | [NOAA CPC ONI](https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt), BoM IOD, curated haze | ✅ | Year-by-year ENSO + IOD + haze overlay |
 | 09 | `09_jakarta_heat_map.py` | NOAA GSOD + BE gridded + OSM Overpass + GADM | ✅ | Jakarta stations + Voronoi kelurahan + waterways bundled for the heat map |
 
-### What's actually live on the post
-
-Per the [current blog post](https://caleb-tutty.com/posts/d3-warming-stripes),
-the published page is intentionally focused on two figures: the **21-city
-warming-stripes hero** and the **SEA / AU / NZ barcode** comparison. The
-Jakarta-station heat map (notebook 09) is built and ready but withheld from the
-shipping post pending more design iteration. The other in-progress notebooks
-(islands, ENSO timeline, BMKG validation, night heat) are wired against working
-components in the blog repo — see the commented-out `<JakartaStationsMap />`
-import in the `.svx` for the wiring pattern.
-
 ## A note on 2026 ENSO labelling
 
 The May 2026 [NOAA CPC outlook](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/lanina/enso_evolution-status-fcsts-web.pdf)
@@ -85,7 +74,7 @@ The BMKG Data Online portal has no public API. NOAA GSOD (notebook 07) covers
 the same WMO-reported stations 1973–present without auth. For the older
 Kemayoran / Halim records that GSOD misses:
 
-1. Register at https://dataonline.bmkg.go.id/
+1. Register at <https://dataonline.bmkg.go.id/>
 2. Use **Ketersediaan Data** to find long-record stations.
 3. Download daily data per station as CSV / XLS.
 4. Drop the files into `data/raw/bmkg/<station_slug>/`.
@@ -171,9 +160,3 @@ BMKG record before 1973.
 | [GADM](https://gadm.org/) | free for academic / non-commercial use |
 | [OpenStreetMap](https://www.openstreetmap.org/) | ODbL |
 | This repo's code | [MIT](LICENSE) |
-
-## Citation
-
-If you build on this work, please link back to the blog post or this repo —
-or use the GitHub *Cite this repository* button (powered by `CITATION.cff`)
-if and when one ships.
