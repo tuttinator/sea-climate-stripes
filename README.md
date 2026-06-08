@@ -1,6 +1,6 @@
-# climate-stripes-sea
+# sea-climate-stripes
 
-[![CI](https://github.com/tuttinator/climate-stripes-sea/actions/workflows/ci.yml/badge.svg)](https://github.com/tuttinator/climate-stripes-sea/actions/workflows/ci.yml)
+[![CI](https://github.com/tuttinator/sea-climate-stripes/actions/workflows/ci.yml/badge.svg)](https://github.com/tuttinator/sea-climate-stripes/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![Style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -9,7 +9,7 @@ Python notebooks + data pipeline for **Climate stripes for Indonesia and Southea
 
 The notebooks fetch and process climate data, the helpers do the shared maths,
 the final Svelte D3 components live in the `caleb-tutty.com` blog repo. The
-sibling [`kelurahan-analysis`](https://github.com/tuttinator/kelurahan-analysis)
+sibling [`wilayah`](https://github.com/tuttinator/wilayah)
 repo carries the reusable Indonesian sub-national bits (GADM admin polygons,
 OSM, NOAA GSOD, BPS demographics) for any future post that needs them.
 

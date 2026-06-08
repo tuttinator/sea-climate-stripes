@@ -51,7 +51,7 @@ several download multi-GB datasets — local runs are the expectation.
   mirrors BMKG's WMO-reported data); a direct BMKG Data Online client
   would extend the long-trend record significantly.
 - **Indicator drift.** The bundled BPS-style fixtures used elsewhere in the
-  related [`kelurahan-analysis`](https://github.com/tuttinator/kelurahan-analysis)
+  related [`wilayah`](https://github.com/tuttinator/wilayah)
   starter repo are c. 2022–2023; refreshes against live BPS tables are welcome.
 
 ## Code style
