@@ -1,11 +1,25 @@
 """CHIRPS rainfall → island-level annual anomaly stripes.
 
-Pulls per-year CHIRPS monthly NetCDF (precip mm/month) cropped to the Indonesia bbox
-(94°E–142°E, -12°S–7°N), masks by island polygons, computes annual totals, and
-re-baselines to 1991–2020.
+Pulls per-year CHIRPS *global* monthly NetCDF (precip mm/month), crops to the
+Indonesia bbox (94°E–142°E, -12°S–7°N), masks by island polygons, computes annual
+totals, and re-baselines to 1991–2020.
 
-Note: full CHIRPS coverage starts in 1981. The per-year files are ~5 MB each (Asia
-crop), so the full backfill (~45 files) is ≈ 250 MB. Files cache to data/raw/chirps/.
+Source note: the CHC public mirror has no Asia subset (the ``asia_monthly`` path is
+empty). The only working source is the global monthly product, served either as one
+~7.5 GB file or — what we use here — as 45 per-year global files under ``byYear/``
+(~171 MB each, ~7.5 GB total) which can be fetched in parallel. Each file is cropped
+to the Indonesia bbox on open, so only the regional subset is held in memory; the
+cropped subset is cached to data/raw/chirps/chirps-v2.0.indonesia.monthly.nc for fast
+re-runs. Full CHIRPS coverage starts in 1981.
+
+Bulk download (much faster than the notebook's serial fetch — beats the server's
+per-connection throttle):
+
+    U=https://data.chc.ucsb.edu/products/CHIRPS-2.0/global_monthly/netcdf/byYear
+    mkdir -p data/raw/chirps/byYear
+    seq 1981 2025 | xargs -P 8 -I {} curl -fsSL --retry 5 -C - \
+      -o data/raw/chirps/byYear/chirps-v2.0.{}.monthly.nc \
+      "$U/chirps-v2.0.{}.monthly.nc"
 
 Run: ``uv run python notebooks/02_chirps_rainfall.py``
 """
@@ -68,36 +82,53 @@ def _(REPO):
 
 @app.cell
 def _(RAW, requests):
+    # The CHC mirror has no Asia subset, so we pull the per-year GLOBAL monthly files
+    # (byYear/) and crop locally. Each is ~171 MB; the serial fetch below is a fallback
+    # — prefer the parallel `xargs` download in the module docstring for the backfill.
+    GLOBAL = "https://data.chc.ucsb.edu/products/CHIRPS-2.0/global_monthly/netcdf/byYear"
+
     def fetch_year(year: int) -> "Path":
-        # asia_monthly is a regional crop, much smaller than global.
         name = f"chirps-v2.0.{year}.monthly.nc"
-        cached = RAW / name
+        cached = RAW / "byYear" / name
+        cached.parent.mkdir(parents=True, exist_ok=True)
         if cached.exists() and cached.stat().st_size > 0:
             return cached
-        url = f"https://data.chc.ucsb.edu/products/CHIRPS-2.0/asia_monthly/netcdf/{name}"
+        url = f"{GLOBAL}/{name}"
         print(f"  ↓ {url}")
-        r = requests.get(url, timeout=300)
-        r.raise_for_status()
-        cached.write_bytes(r.content)
+        with requests.get(url, stream=True, timeout=600) as r:
+            r.raise_for_status()
+            with cached.open("wb") as fh:
+                for chunk in r.iter_content(chunk_size=1 << 20):
+                    fh.write(chunk)
         return cached
 
     return (fetch_year,)
 
 
 @app.cell
-def _(BBOX, YEAR_END, YEAR_START, fetch_year, xr):
-    paths = [fetch_year(y) for y in range(YEAR_START, YEAR_END + 1)]
-    ds = xr.open_mfdataset(paths, combine="by_coords")
-    indo = ds.sel(longitude=BBOX["lon"], latitude=BBOX["lat"])
+def _(BBOX, RAW, YEAR_END, YEAR_START, fetch_year, xr):
+    # Crop each global file to the Indonesia bbox on open (keeps memory tiny), then
+    # concat along time. Cache the cropped subset so re-runs skip the 7.5 GB of globals.
+    SUBSET = RAW / "chirps-v2.0.indonesia.monthly.nc"
+    if SUBSET.exists() and SUBSET.stat().st_size > 0:
+        indo = xr.open_dataset(SUBSET)
+    else:
+        parts = []
+        for _y in range(YEAR_START, YEAR_END + 1):
+            with xr.open_dataset(fetch_year(_y)) as _ds:
+                parts.append(_ds.sel(longitude=BBOX["lon"], latitude=BBOX["lat"]).load())
+        indo = xr.concat(parts, dim="time").sortby("time")
+        indo.to_netcdf(SUBSET)
     return (indo,)
 
 
 @app.cell
 def _(ISLANDS_GEOJSON, gpd, indo, regionmask):
-    islands = gpd.read_file(ISLANDS_GEOJSON)
-    masks = regionmask.from_geopandas(
-        islands, names="label", abbrevs="island", numbers=range(len(islands))
-    )
+    islands = gpd.read_file(ISLANDS_GEOJSON).reset_index(drop=True)
+    # regionmask numbers regions 0..n-1 by position when `numbers` is omitted; that
+    # matches the positional `islands.iterrows()` index used downstream. (Passing a
+    # range here is rejected by newer regionmask — `numbers` must be a column name.)
+    masks = regionmask.from_geopandas(islands, names="label", abbrevs="island")
     mask = masks.mask(indo["longitude"], indo["latitude"])
     return islands, mask
 
@@ -140,7 +171,7 @@ def _(BASELINE, anomaly_series, indo, islands, mask, np, pd):
 def _(ISLAND_LABELS, PROCESSED, annual_by_island, rainfall_series_payload, write_json):
     payload = {
         "baseline": "1991-2020",
-        "dataset": "CHIRPS v2.0 (Asia monthly)",
+        "dataset": "CHIRPS v2.0 (global monthly)",
         "metric": "annual_rainfall_anomaly_pct",
         "unit": "%",
         "locations": [

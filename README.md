@@ -51,7 +51,7 @@ external work (🟡), and shipped against an alternate source (🔁).
 | - | -------- | ------ | ------ | ----- |
 | 00 | `00_setup_and_geometries.py` | Natural Earth | ✅ | Admin polygons → Indonesian island masks |
 | 01 | `01_berkeley_earth_cities.py` | [Berkeley Earth](https://berkeleyearth.org/temperature-city-list/) gridded NetCDF | ✅ | 21 cities + 8 countries, annual anomalies, three baselines |
-| 02 | `02_chirps_rainfall.py` | [CHIRPS](https://www.chc.ucsb.edu/data/chirps) | 🟡 | Skeleton; CHC public mirror has no Asia subset, full global download is 7+ GB |
+| 02 | `02_chirps_rainfall.py` | [CHIRPS](https://www.chc.ucsb.edu/data/chirps) | ✅ | 6 islands, annual rainfall % anomaly, 1981–2025. CHC has no Asia subset, so pulls the 45 per-year global files (`byYear/`, ~7.5 GB) in parallel and crops to the Indonesia bbox |
 | 03 | `03_era5_land_islands.py` | Berkeley Earth gridded (in place of ERA5-Land) | 🔁 | Area-weighted island temperature anomaly. ERA5-Land path documented inside but auth-gated |
 | 04 | `04_modis_night_lst_jakarta.py` | [Open-Meteo](https://open-meteo.com/) ERA5 + NOAA GSOD | 🔁 | Daily Tmin / Tmax / Tmean per city. MODIS LST path needs NASA Earthdata creds + per-kelurahan aggregation |
 | 05 | `05_ecostress_jakarta_zoom.py` | ECOSTRESS L2 LSTE | 🟡 | Skeleton; needs NASA Earthdata + L2G ingestion |
@@ -143,8 +143,8 @@ Multi-source diurnal (per-city Tmin / Tmax / Tmean):
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome — especially anything that
-unblocks CHIRPS rainfall, MODIS night-LST kelurahan aggregation, or extends the
-BMKG record before 1973.
+unblocks MODIS night-LST kelurahan aggregation, ECOSTRESS/NDVI ingestion, or
+extends the BMKG record before 1973.
 
 ## Licences
 
