@@ -168,7 +168,36 @@ def _(BASELINE, anomaly_series, indo, islands, mask, np, pd):
 
 
 @app.cell
-def _(ISLAND_LABELS, PROCESSED, annual_by_island, rainfall_series_payload, write_json):
+def _(PROCESSED, YEAR_END, YEAR_START):
+    """ENSO/IOD/haze overlay from notebook 08, clipped to the rainfall years.
+
+    ENSO and IOD are basin-wide, so the same overlay annotates every island. Optional:
+    if 08 hasn't been run, fall back to no events rather than failing.
+    """
+    import json as _json
+
+    _enso = PROCESSED / "enso_events.json"
+    if _enso.exists():
+        overlay_events = [
+            e
+            for e in _json.loads(_enso.read_text())["events"]
+            if YEAR_START <= e["year"] <= YEAR_END
+        ]
+    else:
+        print("  ! enso_events.json missing — run notebook 08 for the overlay")
+        overlay_events = []
+    return (overlay_events,)
+
+
+@app.cell
+def _(
+    ISLAND_LABELS,
+    PROCESSED,
+    annual_by_island,
+    overlay_events,
+    rainfall_series_payload,
+    write_json,
+):
     payload = {
         "baseline": "1991-2020",
         "dataset": "CHIRPS v2.0 (global monthly)",
@@ -181,6 +210,7 @@ def _(ISLAND_LABELS, PROCESSED, annual_by_island, rainfall_series_payload, write
                 dataset="CHIRPS v2.0",
                 baseline="1991-2020",
                 series=series,
+                events=overlay_events,
             )
             | {"location_name": ISLAND_LABELS[island]}
             for island, series in annual_by_island.items()
